@@ -16,12 +16,12 @@
 
 import {
   motion,
-  useReducedMotion,
   useScroll,
   useSpring,
   useTransform,
 } from "framer-motion";
 import { useRef } from "react";
+import { useHydratedReducedMotion } from "./useHydratedReducedMotion";
 
 /**
  * Track an element's progress across the viewport.
@@ -63,7 +63,7 @@ export function PerspectiveGroup({
 }) {
   const ref = useRef(null);
   const progress = useScrollProgress(ref, offset);
-  const reduce = useReducedMotion();
+  const reduce = useHydratedReducedMotion();
 
   const p = useSpring(progress, { stiffness: 180, damping: 34, mass: 0.7 });
   const rotateX = useTransform(p, [0, 1], [lean, -lean]);
@@ -71,7 +71,7 @@ export function PerspectiveGroup({
 
   if (reduce) {
     return (
-      <div className={className} style={style}>
+      <div ref={ref} className={className} style={style}>
         {children}
       </div>
     );
@@ -129,7 +129,7 @@ export function ScrollProgressRail({
   // rail would end up tracking itself.
   const trackRef = targetRef ?? fallbackRef;
   const progress = useScrollProgress(trackRef, offset);
-  const reduce = useReducedMotion();
+  const reduce = useHydratedReducedMotion();
 
   // The head overshoots the raw value slightly, so it leads on scroll-down and
   // trails on scroll-up — reads as physical momentum.

@@ -6,7 +6,6 @@
 import {
   motion,
   useInView,
-  useReducedMotion,
 } from "framer-motion";
 import {
   isValidElement,
@@ -15,6 +14,7 @@ import {
   useRef,
   useState,
 } from "react";
+import { useHydratedReducedMotion } from "./useHydratedReducedMotion";
 
 const SPLIT_DEFAULTS = {
   lines: { duration: 0.8, stagger: 0.1 },
@@ -144,7 +144,7 @@ export function TextRevealMask({
 }) {
   const rootRef = useRef(null);
   const measureRef = useRef(null);
-  const prefersReducedMotion = useReducedMotion();
+  const prefersReducedMotion = useHydratedReducedMotion();
   const isInView = useInView(rootRef, { once, margin: viewportMargin });
   const [lineGroups, setLineGroups] = useState(null);
 
