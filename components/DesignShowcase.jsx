@@ -32,7 +32,7 @@ const TAB_SPRING = { type: "spring", stiffness: 380, damping: 26, mass: 0.5 };
 
 const CARD_IMAGE_VARIANTS = {
   rest: { scale: 1, transition: { duration: 0.6, ease: "easeOut" } },
-  hover: { scale: 1.08, transition: { duration: 0.8, ease: "easeOut" } },
+  hover: { scale: 1, transition: { duration: 0.8, ease: "easeOut" } },
 };
 
 export default function DesignShowcase() {
@@ -287,7 +287,7 @@ export default function DesignShowcase() {
                             <motion.img
                               src={design.image}
                               alt={design.title}
-                              className="absolute inset-0 h-full w-full cursor-zoom-in object-cover object-center"
+                              className="absolute inset-0 h-full w-full cursor-zoom-in object-contain object-center"
                               variants={CARD_IMAGE_VARIANTS}
                               initial="rest"
                               animate={
