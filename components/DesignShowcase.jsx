@@ -9,8 +9,8 @@ import {
 } from "framer-motion";
 import { ArrowUpRight, Layers } from "lucide-react";
 import Image from "next/image";
-import { createPortal } from "react-dom";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import designs from "../data/designs.json";
 import { BorderBeam } from "./ui/BorderBeam";
 import { ScrollReveal, TRANSITIONS } from "./ui/ScrollReveal";
@@ -349,7 +349,7 @@ export default function DesignShowcase() {
                               <h3 className="text-xl font-semibold tracking-tight text-white drop-shadow-[0_10px_40px_rgba(15,23,42,0.5)] sm:text-2xl">
                                 {design.title}
                               </h3>
-                              <p className="mt-2 max-w-lg text-sm leading-relaxed text-white/90 drop-shadow-[0_8px_30px_rgba(15,23,42,0.6)]">
+                              <p className="mt-2 max-w-lg rounded-xl border border-white/15 bg-slate-950/50 px-4 py-3 text-sm font-medium leading-relaxed text-white shadow-[0_12px_35px_-12px_rgba(15,23,42,0.85)] backdrop-blur-md [text-shadow:0_1px_2px_rgba(15,23,42,0.9)]">
                                 {design.description}
                               </p>
                             </motion.div>
@@ -445,7 +445,10 @@ export default function DesignShowcase() {
               className="relative flex max-h-[94dvh] w-full max-w-6xl flex-col overflow-hidden rounded-3xl border border-white/15 bg-slate-900 shadow-2xl shadow-black/50"
               initial={{ opacity: 0, y: 18, scale: reduceMotion ? 1 : 0.98 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
-              transition={{ duration: reduceMotion ? 0 : 0.25, ease: "easeOut" }}
+              transition={{
+                duration: reduceMotion ? 0 : 0.25,
+                ease: "easeOut",
+              }}
             >
               <header className="flex items-center justify-between gap-4 border-b border-white/10 px-5 py-4 sm:px-7">
                 <div className="min-w-0">

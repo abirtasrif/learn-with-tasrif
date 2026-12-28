@@ -57,6 +57,18 @@
     "tools": ["Adobe Illustrator", "Adobe Photoshop"],
     "year": "2026",
     "featured": true,
+    "size": "sm"
+  },
+  {
+    "id": "d6",
+    "title": "Girls School Dress",
+    "category": "Garments Technical Drawing",
+    "categoryGroup": "Garments Technical Drawing",
+    "description": "Girls dress for School",
+    "image": "/images/Girls School Dress.jpg",
+    "tools": ["Adobe Illustrator", "Adobe Photoshop"],
+    "year": "2026",
+    "featured": true,
     "size": "lg"
   }
 ]
